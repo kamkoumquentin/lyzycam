@@ -9,21 +9,14 @@
 /**
  * URL canonique du site.
  *
- * Priorité : NEXT_PUBLIC_SITE_URL (domaine définitif) → URL Vercel du projet
- * (VERCEL_PROJECT_PRODUCTION_URL / VERCEL_URL, détectées automatiquement) →
- * domaine de repli « https://lyzycam.cm ». Aucun domaine n’étant encore
- * enregistré à ce jour, ce repli est provisoire : renseignez
- * NEXT_PUBLIC_SITE_URL dès qu’un domaine est disponible.
+ * Priorité : NEXT_PUBLIC_SITE_URL (si elle est définie) → URL de production
+ * « https://lyzycam.mediskip.space ». Cette URL alimente les balises
+ * canonical/Open Graph, le JSON-LD, le sitemap, robots.txt et le manifeste.
  */
-const vercelHost =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export const SITE_URL = (
-  configuredSiteUrl ||
-  (vercelHost
-    ? `https://${vercelHost.replace(/^https?:\/\//, "")}`
-    : "https://lyzycam.cm")
+  configuredSiteUrl || "https://lyzycam.mediskip.space"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "LYZYCAM Santé Numérique";

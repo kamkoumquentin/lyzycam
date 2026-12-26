@@ -119,25 +119,19 @@ citation, les mentions légales (fondateur et responsable de la publication) et
 les données structurées JSON-LD (`founder`). Pour les modifier, éditez l’objet
 `founder` dans `src/lib/site.ts`.
 
-### 3. Domaine public (aucun domaine enregistré à ce jour)
+### 3. URL publique du site
 
-L’URL canonique est résolue dans cet ordre :
+Le site répond à l’adresse **https://lyzycam.mediskip.space**. C’est l’URL
+canonique par défaut définie dans `src/lib/site.ts` : elle alimente les balises
+canonical/Open Graph, le JSON-LD, le sitemap, `robots.txt` et le manifeste, sans
+configuration supplémentaire.
 
-1. `NEXT_PUBLIC_SITE_URL` si elle est définie (domaine définitif) ;
-2. sinon, l’URL Vercel du projet, détectée automatiquement au build
-   (`VERCEL_PROJECT_PRODUCTION_URL`, puis `VERCEL_URL`) — un déploiement Vercel
-   fonctionne donc sans configuration ;
-3. sinon, le domaine de repli provisoire `https://lyzycam.cm`.
-
-Tant qu’aucun domaine n’est enregistré, laissez `NEXT_PUBLIC_SITE_URL` vide
-(voir `.env.example`). Sur un hébergement autre que Vercel, les balises
-canonical/Open Graph, le JSON-LD, le sitemap, `robots.txt` et le manifeste
-utiliseront le repli `https://lyzycam.cm` : **valeur provisoire à remplacer**
-dès qu’un domaine est disponible.
+La variable `NEXT_PUBLIC_SITE_URL` (voir `.env.example`) permet de la
+remplacer ponctuellement, par exemple pour un domaine futur :
 
 ```bash
-# .env.local — à renseigner le jour où le domaine est enregistré
-NEXT_PUBLIC_SITE_URL=https://votre-domaine.cm
+# .env.local — facultatif
+NEXT_PUBLIC_SITE_URL=https://lyzycam.mediskip.space
 ```
 
 ### 4. Modifier les contenus
@@ -183,10 +177,12 @@ Le projet est compatible avec **Vercel** (recommandé, aucune configuration
 particulière) ou tout hébergeur Node.js :
 
 1. Importer le dépôt dans Vercel.
-2. Déployer — `next build` est exécuté automatiquement et l’URL Vercel du
-   projet sert d’URL canonique (aucun domaine requis pour démarrer).
-3. Le jour où un domaine définitif est disponible : le rattacher au projet et
-   définir `NEXT_PUBLIC_SITE_URL` avec ce domaine.
+2. Déployer — `next build` est exécuté automatiquement.
+3. Dans Vercel → projet → *Settings* → *Domains*, ajouter
+   `lyzycam.mediskip.space` ; chez le gestionnaire DNS de `mediskip.space`,
+   créer l’enregistrement demandé par Vercel (généralement un `CNAME` pour le
+   sous-domaine `lyzycam`). Aucune variable d’environnement n’est nécessaire,
+   l’URL canonique étant déjà `https://lyzycam.mediskip.space`.
 
 ## Informations légales
 
