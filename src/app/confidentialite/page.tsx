@@ -4,7 +4,7 @@ import LegalShell, { type TocItem } from "@/components/LegalShell";
 import { OG_IMAGE, SITE_NAME, contact } from "@/lib/site";
 
 const description =
-  "Politique de confidentialité et de protection des données de LYZYCAM Santé Numérique et de MediSkip\u00A0: données collectées, finalités, anonymisation des patients, durées de conservation, sécurité et vos droits.";
+  "Politique de confidentialité de LYZYCAM Santé Numérique et de MediSkip\u00A0: données collectées, finalités, anonymisation des patients, sécurité et vos droits.";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",

@@ -156,12 +156,24 @@ formulaire tiers.
 
 ## SEO et accessibilité
 
-- Métadonnées complètes par page (`title`, `description`, canonical, Open Graph
-  `fr_CM` pour WhatsApp/LinkedIn, Twitter Cards `summary_large_image`).
-- Données structurées JSON-LD : `Organization` (avec `sameAs` vers
-  `https://mediskip.space` et `https://pro.mediskip.space`, et `founder` pour
-  Kamkoum Quentin) et `FAQPage`.
-- `sitemap.xml`, `robots.txt` et manifeste PWA générés par Next.js.
+- URL canonique de production : `https://lyzycam.mediskip.space` (surchargeable
+  via `NEXT_PUBLIC_SITE_URL`), `metadataBase` et `lang="fr"`.
+- Métadonnées complètes par page (`title`, `description`, `keywords`, canonical,
+  `robots`, Open Graph `fr_CM` pour WhatsApp/LinkedIn, Twitter Cards
+  `summary_large_image`, image de partage 1200 × 630).
+- Données structurées JSON-LD :
+  - `Organization` (coordonnées, RCCM/NIU, `sameAs` vers `https://mediskip.space`
+    et `https://pro.mediskip.space`, `founder` Kamkoum Quentin) et `WebSite`
+    sur toutes les pages ;
+  - `FAQPage` (6 questions) et `SoftwareApplication` (MediSkip) sur l’accueil.
+- `sitemap.xml` (3 URL, priorités et fréquences de mise à jour), `robots.txt`
+  (host + sitemap, `/api/` exclu) et manifeste PWA générés par Next.js.
+- Favicon (`icon.svg`) et icône Apple générés depuis `src/app`.
+- Page 404 en `noindex`, sans canonical.
+- Validation Google Search Console / Bing Webmaster : renseignez
+  `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` ou
+  `NEXT_PUBLIC_BING_SITE_VERIFICATION` dans Vercel (voir `.env.example`), puis
+  redéployez ; la balise `meta` correspondante est ajoutée automatiquement.
 - Images `next/image` avec textes alternatifs descriptifs, formats AVIF/WebP et
   sélecteur d’écran accessible sur la carte `pro.mediskip.space`.
 - Accessibilité : lien d’évitement, contrastes, focus visibles, navigation au

@@ -41,7 +41,7 @@ const sourceSerif = localFont({
 });
 
 const DEFAULT_TITLE =
-  "LYZYCAM Santé Numérique — L’ingénierie numérique au service de l’accès aux soins au Cameroun";
+  "LYZYCAM Santé Numérique — Ingénierie numérique et MediSkip au Cameroun";
 
 const OG_TITLE = DEFAULT_TITLE;
 
@@ -114,6 +114,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // Codes de validation Search Console / Bing Webmaster (facultatifs).
+  // À renseigner dans les variables d’environnement du projet, puis à redéployer.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -123,9 +131,8 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-/** Données structurées schema.org — Organization LYZYCAM Santé Numérique */
-const organizationJsonLd = {
-  "@context": "https://schema.org",
+/** Données structurées schema.org — Organization & WebSite LYZYCAM Santé Numérique */
+const organizationNode = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
@@ -207,6 +214,22 @@ const organizationJsonLd = {
     name: "MediSkip",
     url: contact.mediskipUrl,
   },
+};
+
+const websiteNode = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  alternateName: "LYZYCAM",
+  description: SITE_DESCRIPTION,
+  inLanguage: "fr-CM",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [organizationNode, websiteNode],
 };
 
 export default function RootLayout({

@@ -22,7 +22,7 @@ export const SITE_URL = (
 export const SITE_NAME = "LYZYCAM Santé Numérique";
 
 export const SITE_DESCRIPTION =
-  "LYZYCAM Santé Numérique, le pôle santé numérique de LYZYCAM basé à Bafoussam, conçoit des solutions fiables pour l’accès aux soins au Cameroun. Découvrez notre première solution phare, MediSkip.";
+  "LYZYCAM Santé Numérique, pôle santé numérique de LYZYCAM à Bafoussam, conçoit des solutions fiables pour l’accès aux soins au Cameroun. Découvrez MediSkip.";
 
 export const OG_IMAGE = {
   url: "/images/og-image.png",

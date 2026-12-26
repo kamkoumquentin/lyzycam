@@ -4,7 +4,11 @@ import ContactSection from "@/components/ContactSection";
 import Hero from "@/components/Hero";
 import MediSkipEcosystem from "@/components/MediSkipEcosystem";
 import TrustAndFAQ from "@/components/TrustAndFAQ";
-import { faqItems } from "@/lib/site";
+import {
+  faqItems,
+  SITE_URL,
+  contact,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,8 +22,8 @@ export const metadata: Metadata = {
 const plainText = (value: string) => value.replace(/\u00A0/g, " ");
 
 const faqJsonLd = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
   mainEntity: faqItems.map((item) => ({
     "@type": "Question",
     name: plainText(item.question),
@@ -28,6 +32,25 @@ const faqJsonLd = {
       text: plainText(item.answer),
     },
   })),
+};
+
+const softwareJsonLd = {
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/#mediskip`,
+  name: "MediSkip",
+  url: contact.mediskipUrl,
+  description:
+    "MediSkip, la solution de LYZYCAM Santé Numérique pour trouver les médicaments disponibles en officine au Cameroun : application mobile, portail patient mediskip.space et espace officine pro.mediskip.space.",
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Android, iOS, Web",
+  inLanguage: ["fr", "en"],
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  sameAs: [contact.mediskipProUrl],
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [faqJsonLd, softwareJsonLd],
 };
 
 export default function HomePage() {
@@ -44,7 +67,7 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
         }}
       />
     </>
